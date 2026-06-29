@@ -1,0 +1,51 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Donare | Briefings</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Montserrat',sans-serif;background:#F2EDE4;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 24px;}
+.logo{font-size:2.5rem;font-weight:800;color:#3B5E45;letter-spacing:6px;text-align:center;}
+.sub{font-size:.72rem;color:#B8902E;letter-spacing:4px;text-transform:uppercase;margin-top:4px;text-align:center;}
+.div{width:50px;height:2px;background:#D4A843;margin:24px auto;opacity:.6;}
+h1{font-size:1rem;font-weight:600;color:#2C4A35;text-align:center;margin-bottom:8px;}
+p{font-size:.82rem;color:#888;text-align:center;margin-bottom:40px;}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:600px;width:100%;}
+.card{background:#fff;border-radius:12px;padding:32px 24px;text-align:center;box-shadow:0 4px 24px rgba(59,94,69,.12);text-decoration:none;transition:transform .2s,box-shadow .2s;}
+.card:hover{transform:translateY(-4px);box-shadow:0 8px 32px rgba(59,94,69,.18);}
+.card-icon{font-size:2.5rem;margin-bottom:16px;}
+.card-title{font-size:1rem;font-weight:700;margin-bottom:8px;}
+.card-desc{font-size:.78rem;color:#888;line-height:1.5;}
+.card-arq{border-top:4px solid #3B5E45;}
+.card-arq .card-title{color:#3B5E45;}
+.card-int{border-top:4px solid #D4A843;}
+.card-int .card-title{color:#B8902E;}
+.footer{margin-top:40px;font-size:.72rem;color:#bbb;letter-spacing:1px;}
+@media(max-width:500px){.cards{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<div class="logo">DONARE</div>
+<div class="sub">Arquitetura &amp; Interiores</div>
+<div class="div"></div>
+<h1>Selecione o tipo de briefing</h1>
+<p>Escolha o formulário correspondente ao seu projeto</p>
+<div class="cards">
+  <a href="/arquitetura.html" class="card card-arq">
+    <div class="card-icon">🏠</div>
+    <div class="card-title">Projeto Arquitetônico</div>
+    <div class="card-desc">Residencial — construção nova, reforma estrutural ou ampliação</div>
+  </a>
+  <a href="/interiores.html" class="card card-int">
+    <div class="card-icon">🛋️</div>
+    <div class="card-title">Projeto de Interiores</div>
+    <div class="card-desc">Decoração, marcenaria, reforma de ambientes e acabamentos</div>
+  </a>
+</div>
+<div class="footer">@donarearquitetura | donare@donare.com.br</div>
+</body>
+</html>

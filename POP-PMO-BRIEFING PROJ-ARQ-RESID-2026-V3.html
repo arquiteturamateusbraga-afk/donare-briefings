@@ -1,0 +1,1090 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Donare | Briefing de Projeto Arquitetônico Residencial</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --verde:#3B5E45;--verde2:#2C4A35;--dourado:#D4A843;--dourado2:#B8902E;
+  --creme:#F5F0E8;--creme2:#EDE7D9;--terra:#C4622D;--carvao:#2C2C2C;
+  --branco:#FFFFFF;--bg:#F2EDE4;--r:10px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Montserrat',sans-serif;background:var(--bg);color:var(--carvao);min-height:100vh;}
+.hd{background:var(--verde);padding:48px 24px 40px;text-align:center;position:relative;overflow:hidden;}
+.hd::before{content:'';position:absolute;top:-60px;left:-60px;width:320px;height:320px;border-radius:50%;
+  border:2px solid rgba(212,168,67,.12);box-shadow:0 0 0 20px rgba(212,168,67,.07),0 0 0 40px rgba(212,168,67,.04);}
+.hd::after{content:'';position:absolute;bottom:-80px;right:-80px;width:280px;height:280px;border-radius:50%;
+  border:2px solid rgba(212,168,67,.10);box-shadow:0 0 0 20px rgba(212,168,67,.06);}
+.hd-in{position:relative;z-index:2;}
+.logo{font-size:2.8rem;font-weight:800;color:var(--dourado);letter-spacing:6px;line-height:1;}
+.logo-s{font-size:.72rem;font-weight:500;color:rgba(212,168,67,.65);letter-spacing:4px;margin-top:4px;text-transform:uppercase;}
+.hd-div{width:60px;height:2px;background:var(--dourado);margin:18px auto;opacity:.5;}
+.hd h1{font-size:1.1rem;font-weight:600;color:var(--creme);letter-spacing:1px;}
+.hd p{font-size:.78rem;color:rgba(245,240,232,.6);margin-top:6px;}
+.badge{display:inline-block;border:1px solid rgba(212,168,67,.35);border-radius:20px;padding:4px 18px;
+  font-size:.68rem;color:rgba(212,168,67,.75);letter-spacing:2px;margin-top:14px;text-transform:uppercase;}
+.pw{background:var(--verde2);padding:14px 0 16px;}
+.pi{max-width:860px;margin:0 auto;padding:0 24px;}
+.pl{display:flex;justify-content:space-between;color:rgba(245,240,232,.6);font-size:.72rem;font-weight:500;margin-bottom:8px;}
+.pt{height:4px;background:rgba(255,255,255,.12);border-radius:2px;overflow:hidden;}
+.pf{height:100%;background:linear-gradient(90deg,var(--dourado),#F0C060);border-radius:2px;transition:width .5s;width:0%;}
+.ct{max-width:860px;margin:0 auto;padding:32px 24px 80px;}
+.inst{background:var(--creme);border-left:5px solid var(--dourado);border-radius:var(--r);padding:20px 24px;margin-bottom:32px;font-size:.88rem;color:#555;line-height:1.7;}
+.inst strong{color:var(--verde);}
+.mod{background:var(--branco);border-radius:var(--r);box-shadow:0 4px 24px rgba(59,94,69,.13);margin-bottom:28px;overflow:hidden;display:none;}
+.mod.active{display:block;}
+.mh{background:var(--verde);padding:20px 28px;display:flex;align-items:center;gap:16px;position:relative;overflow:hidden;}
+.mh::after{content:'';position:absolute;right:-30px;top:-30px;width:120px;height:120px;border-radius:50%;
+  border:2px solid rgba(212,168,67,.18);box-shadow:0 0 0 20px rgba(212,168,67,.07);}
+.mn{background:var(--dourado);color:var(--verde2);border-radius:50%;width:38px;height:38px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.85rem;flex-shrink:0;position:relative;z-index:2;}
+.mt{font-size:.95rem;font-weight:700;color:var(--creme);position:relative;z-index:2;}
+.mb{padding:28px;}
+.pq{margin-bottom:26px;}
+.ql{font-weight:700;font-size:.88rem;color:var(--verde);margin-bottom:4px;display:flex;gap:8px;align-items:flex-start;}
+.qn{background:var(--creme2);color:var(--dourado2);border-radius:4px;padding:1px 7px;font-size:.72rem;font-weight:800;flex-shrink:0;margin-top:2px;}
+.qh{font-size:.78rem;color:#999;font-style:italic;margin-bottom:10px;padding-left:10px;border-left:3px solid var(--creme2);line-height:1.5;}
+.req{color:var(--terra);margin-left:2px;}
+input[type=text],input[type=email],input[type=tel],input[type=number],textarea,select{width:100%;border:1.5px solid #DDD8CE;border-radius:7px;padding:11px 14px;font-size:.88rem;font-family:'Montserrat',sans-serif;color:var(--carvao);background:#FDFAF5;transition:border-color .2s;outline:none;}
+input:focus,textarea:focus,select:focus{border-color:var(--verde);box-shadow:0 0 0 3px rgba(59,94,69,.10);background:var(--branco);}
+textarea{resize:vertical;min-height:90px;}
+.og{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;margin-top:6px;}
+.oi{display:flex;align-items:center;gap:10px;background:var(--creme);border:1.5px solid var(--creme2);border-radius:7px;padding:10px 14px;cursor:pointer;transition:all .2s;font-size:.83rem;font-weight:500;color:#444;}
+.oi:hover{border-color:var(--verde);background:#EBF0EB;}
+.oi input{width:16px;height:16px;accent-color:var(--verde);flex-shrink:0;cursor:pointer;}
+.oi.sel{border-color:var(--verde);background:#DDE8DF;color:var(--verde2);font-weight:600;}
+.tw{overflow-x:auto;margin-top:8px;}
+table{width:100%;border-collapse:collapse;font-size:.82rem;}
+th{background:var(--verde);color:var(--creme);padding:10px 12px;text-align:left;font-weight:700;font-family:'Montserrat',sans-serif;}
+td{padding:9px 12px;border-bottom:1px solid var(--creme2);vertical-align:middle;}
+tr:nth-child(even) td{background:var(--creme);}
+table input[type=text],table select{border:1px solid #DDD8CE;border-radius:5px;padding:6px 10px;font-size:.8rem;width:100%;font-family:'Montserrat',sans-serif;}
+.tdl{font-weight:700;color:var(--verde);min-width:160px;}
+.div{border:none;border-top:1.5px solid var(--creme2);margin:24px 0;}
+.sub{font-size:.88rem;font-weight:700;color:var(--dourado2);margin:20px 0 12px;padding-bottom:6px;border-bottom:2px solid var(--creme2);letter-spacing:.5px;text-transform:uppercase;}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.nb{display:flex;justify-content:space-between;align-items:center;margin-top:28px;gap:12px;}
+.btn{padding:12px 28px;border-radius:8px;border:none;font-size:.88rem;font-weight:700;font-family:'Montserrat',sans-serif;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:8px;}
+.btn:active{transform:scale(.97);}
+.bp{background:var(--creme2);color:var(--verde);border:1.5px solid #CCC8BE;}
+.bp:hover{background:#DDD8CE;}
+.bn{background:var(--verde);color:var(--creme);}
+.bn:hover{background:var(--verde2);}
+.bs{background:var(--dourado);color:var(--verde2);}
+.bs:hover{background:var(--dourado2);color:var(--creme);}
+.mc{font-size:.75rem;color:#AAA;font-weight:500;}
+.decl{background:var(--creme);border-radius:8px;padding:18px 20px;margin-bottom:20px;font-size:.82rem;color:#666;line-height:1.7;border-left:4px solid var(--dourado);}
+.decl strong{color:var(--verde);}
+.loading{display:none;text-align:center;padding:20px;}
+.loading.show{display:block;}
+.spinner{width:40px;height:40px;border:4px solid var(--creme2);border-top:4px solid var(--verde);border-radius:50%;animation:spin 1s linear infinite;margin:0 auto 12px;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.ss{display:none;text-align:center;padding:80px 24px;}
+.ss.active{display:block;}
+.ss-logo{font-size:2.2rem;font-weight:800;color:var(--verde);letter-spacing:6px;margin-bottom:4px;}
+.ss-sub{font-size:.65rem;color:var(--dourado2);letter-spacing:4px;margin-bottom:32px;text-transform:uppercase;}
+.ss h2{color:var(--verde);font-size:1.5rem;margin-bottom:12px;font-weight:700;}
+.ss p{color:#666;font-size:.9rem;line-height:1.8;max-width:480px;margin:0 auto;}
+@media(max-width:600px){.logo{font-size:2rem;}.mb{padding:18px;}.og{grid-template-columns:1fr;}.g2{grid-template-columns:1fr;}.nb{flex-direction:column;}.btn{width:100%;justify-content:center;}}
+</style>
+</head>
+<body>
+
+<div class="hd">
+  <div class="hd-in">
+    <div class="logo">DONARE</div>
+    <div class="logo-s">Arquitetura &amp; Interiores</div>
+    <div class="hd-div"></div>
+    <h1>Briefing de Projeto Arquitetônico Residencial</h1>
+    <p>Arquitetura Residencial — Documento Confidencial</p>
+    <div class="badge">Versão 1.0 · 2026</div>
+  </div>
+</div>
+
+<div class="pw">
+  <div class="pi">
+    <div class="pl"><span id="plb">Módulo 1 de 11</span><span id="ppc">0%</span></div>
+    <div class="pt"><div class="pf" id="pf"></div></div>
+  </div>
+</div>
+
+<!-- Formulário oculto para Netlify detectar em build time -->
+<form name="briefing-arquitetura" data-netlify="true" hidden>
+  <input type="text" name="Nome do Cliente"/>
+  <input type="email" name="E-mail do Cliente"/>
+  <input type="tel" name="Telefone"/>
+  <textarea name="Briefing Completo"></textarea>
+</form>
+
+<div class="ct">
+<div class="inst">
+  <strong>Como preencher este briefing:</strong> Preencha com calma e atenção — suas respostas são a base de todo o projeto.
+  Campos com <span style="color:var(--terra)">*</span> são obrigatórios.
+  <strong>Prazo sugerido:</strong> até 5 dias após o recebimento.
+</div>
+
+<!-- ══ MÓDULO I ══ -->
+<div class="mod active" id="m1">
+  <div class="mh"><div class="mn">I</div><div class="mt">Dados do Imóvel e Documentação</div></div>
+  <div class="mb">
+    <div class="pq"><div class="ql"><span class="qn">01</span>Nome completo do(s) contratante(s)<span class="req">*</span></div>
+      <input type="text" id="f01" placeholder="Nome completo de todos os moradores"/></div>
+    <div class="g2">
+      <div class="pq"><div class="ql"><span class="qn">02</span>Telefone / WhatsApp<span class="req">*</span></div>
+        <input type="tel" id="f02" placeholder="(00) 00000-0000"/></div>
+      <div class="pq"><div class="ql"><span class="qn">03</span>E-mail<span class="req">*</span></div>
+        <input type="email" id="f03" placeholder="seu@email.com"/></div>
+    </div>
+    <div class="pq"><div class="ql"><span class="qn">04</span>Endereço completo do terreno ou imóvel</div>
+      <div class="qh">Inclua rua, número, bairro, cidade e CEP.</div>
+      <input type="text" id="f04" placeholder="Rua, número, bairro, cidade, CEP"/></div>
+    <div class="g2">
+      <div class="pq"><div class="ql"><span class="qn">05</span>Área total do terreno (m²)</div>
+        <input type="number" id="f05" placeholder="Ex.: 300"/></div>
+      <div class="pq"><div class="ql"><span class="qn">06</span>Área pretendida de construção (m²)</div>
+        <input type="number" id="f06" placeholder="Ex.: 150"/></div>
+    </div>
+    <div class="g2">
+      <div class="pq"><div class="ql"><span class="qn">07</span>Número de pavimentos pretendidos</div>
+        <input type="number" id="f07" placeholder="Ex.: 2" min="1"/></div>
+      <div class="pq"><div class="ql"><span class="qn">08</span>Pé-direito desejado (m)</div>
+        <input type="text" id="f08" placeholder="Ex.: 2,80m"/></div>
+    </div>
+    <div class="pq"><div class="ql"><span class="qn">09</span>O imóvel é<span class="req">*</span></div>
+      <div class="og">
+        <label class="oi"><input type="radio" name="r09" value="Próprio"/>Próprio</label>
+        <label class="oi"><input type="radio" name="r09" value="Alugado"/>Alugado</label>
+        <label class="oi"><input type="radio" name="r09" value="Em processo de compra"/>Em processo de compra</label>
+      </div></div>
+    <div class="pq"><div class="ql"><span class="qn">10</span>Topografia do terreno</div>
+      <div class="qh">Impacta diretamente no partido arquitetônico e nos custos de fundação.</div>
+      <div class="og">
+        <label class="oi"><input type="radio" name="r10" value="Plano"/>Plano</label>
+        <label class="oi"><input type="radio" name="r10" value="Aclive suave"/>Aclive suave</label>
+        <label class="oi"><input type="radio" name="r10" value="Declive suave"/>Declive suave</label>
+        <label class="oi"><input type="radio" name="r10" value="Aclive acentuado"/>Aclive acentuado</label>
+        <label class="oi"><input type="radio" name="r10" value="Declive acentuado"/>Declive acentuado</label>
+        <label class="oi"><input type="radio" name="r10" value="Irregular"/>Irregular</label>
+      </div></div>
+    <div class="pq"><div class="ql"><span class="qn">11</span>Documentação disponível — marque o que já possui</div>
+      <div class="og">
+        <label class="oi"><input type="checkbox" name="c11" value="Levantamento topográfico"/>Levantamento topográfico</label>
+        <label class="oi"><input type="checkbox" name="c11" value="Matrícula / escritura"/>Matrícula / escritura</label>
+        <label class="oi"><input type="checkbox" name="c11" value="ART / RRT de topografia"/>ART / RRT de topografia</label>
+        <label class="oi"><input type="checkbox" name="c11" value="Código de obras do município"/>Código de obras do município</label>
+        <label class="oi"><input type="checkbox" name="c11" value="IPTU (capa)"/>IPTU (capa)</label>
+        <label class="oi"><input type="checkbox" name="c11" value="CND do imóvel"/>CND do imóvel</label>
+        <label class="oi"><input type="checkbox" name="c11" value="Nenhum ainda"/>Nenhum ainda</label>
+      </div></div>
+    <div class="pq"><div class="ql"><span class="qn">12</span>Por quanto tempo pretendem morar nessa residência?<span class="req">*</span></div>
+      <div class="qh">Impacta nas decisões de investimento, acabamentos e flexibilidade do projeto.</div>
+      <div class="og">
+        <label class="oi"><input type="radio" name="r12" value="Moradia definitiva"/>Moradia definitiva</label>
+        <label class="oi"><input type="radio" name="r12" value="5 a 10 anos"/>5 a 10 anos</label>
+        <label class="oi"><input type="radio" name="r12" value="Menos de 5 anos"/>Menos de 5 anos</label>
+        <label class="oi"><input type="radio" name="r12" value="Ainda não sabemos"/>Ainda não sabemos</label>
+      </div></div>
+    <div class="nb"><span class="mc">Módulo 1 de 11</span>
+      <button type="button" class="btn bn" onclick="nx(1)">Próximo ›</button></div>
+  </div>
+</div>
+
+<!-- ══ MÓDULO II ══ -->
+<div class="mod" id="m2">
+  <div class="mh"><div class="mn">II</div><div class="mt">Perfil dos Moradores e Projeção de Futuro</div></div>
+  <div class="mb">
+    <div class="pq"><div class="ql"><span class="qn">13</span>Nome completo e profissão de cada morador<span class="req">*</span></div>
+      <div class="qh">Inclua regime de trabalho (CLT, autônomo, empresário).</div>
+      <textarea id="f13"></textarea></div>
+    <div class="pq"><div class="ql"><span class="qn">14</span>Composição familiar atual<span class="req">*</span></div>
+      <div class="qh">Adultos, crianças (idades), pets.</div>
+      <textarea id="f14"></textarea></div>
+    <div class="pq"><div class="ql"><span class="qn">15</span>Planejam ter filhos nos próximos 5 anos?<span class="req">*</span></div>
+      <div class="og">
+        <label class="oi"><input type="radio" name="r15" value="Sim, em breve"/>Sim, em breve</label>
+        <label class="oi"><input type="radio" name="r15" value="Talvez"/>Talvez</label>
+        <label class="oi"><input type="radio" name="r15" value="Não por enquanto"/>Não por enquanto</label>
+        <label class="oi"><input type="radio" name="r15" value="Não planejamos"/>Não planejamos</label>
+      </div></div>
+    <div class="pq"><div class="ql"><span class="qn">16</span>Possuem animais de estimação? Pretendem ter?</div>
+      <input type="text" id="f16" placeholder="Tipo e porte do animal."/></div>
+    <div class="pq"><div class="ql"><span class="qn">17</span>Os pais ou familiares visitam ou ficarão hospedados com frequência?</div>
+      <div class="og">
+        <label class="oi"><input type="radio" name="r17" value="Sim — quarto fixo de hóspedes"/>Sim — quarto fixo de hóspedes</label>
+        <label class="oi"><input type="radio" name="r17" value="Às vezes — sofá-cama resolve"/>Às vezes — sofá-cama resolve</label>
+        <label class="oi"><input type="radio" name="r17" value="Raramente"/>Raramente</label>
+      </div>
+      <input type="text" id="f17b" placeholder="Detalhe se necessário..." style="margin-top:8px;"/></div>
+    <div class="pq"><div class="ql"><span class="qn">18</span>Algum morador possui necessidade especial, alergia ou condição de saúde relevante?</div>
+      <textarea id="f18" rows="2"></textarea></div>
+    <div class="nb">
+      <button type="button" class="btn bp" onclick="pv(2)">‹ Anterior</button>
+      <span class="mc">Módulo 2 de 11</span>
+      <button type="button" class="btn bn" onclick="nx(2)">Próximo ›</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MÓDULO III ══ -->
+<div class="mod" id="m3">
+  <div class="mh"><div class="mn">III</div><div class="mt">Rotina Diária e Uso da Casa</div></div>
+  <div class="mb">
+    <div class="pq"><div class="ql"><span class="qn">19</span>Descreva a rotina matinal: quem acorda primeiro? O café da manhã é feito em casa?<span class="req">*</span></div>
+      <div class="qh">Ex.: "Ela acorda às 6h, toma café em casa. Ele sai às 7h sem tomar café."</div>
+      <textarea id="f19"></textarea></div>
+    <div class="pq"><div class="ql"><span class="qn">20</span>O almoço é feito e consumido em casa ou fora?</div>
+      <div class="og">
+        <label class="oi"><input type="radio" name="r20" value="Sempre em casa"/>Sempre em casa</label>
+        <label class="oi"><input type="radio" name="r20" value="Às vezes em casa"/>Às vezes em casa</label>
+        <label class="oi"><input type="radio" name="r20" value="Nunca — ambos almoçam fora"/>Nunca — ambos almoçam fora</label>
+      </div></div>
+    <div class="pq"><div class="ql"><span class="qn">21</span>Como é a rotina noturna? Jantam em casa? Assistem TV juntos? Recebem amigos à noite?</div>
+      <textarea id="f21"></textarea></div>
+    <div class="pq"><div class="ql"><span class="qn">22</span>A casa será mais utilizada durante a semana, nos fins de semana ou igualmente?</div>
+      <div class="og">
+        <label class="oi"><input type="radio" name="r22" value="Mais durante a semana"/>Mais durante a semana</label>
+        <label class="oi"><input type="radio" name="r22" value="Mais nos fins de semana"/>Mais nos fins de semana</label>
+        <label class="oi"><input type="radio" name="r22" value="Igualmente"/>Igualmente</label>
+      </div></div>
+    <div class="pq"><div class="ql"><span class="qn">23</span>Com qual frequência recebem amigos para jantar ou happy hour?</div>
+      <div class="og">
+        <label class="oi"><input type="radio" name="r23" value="Toda semana"/>Toda semana</label>
+        <label class="oi"><input type="radio" name="r23" value="Quinzenalmente"/>Quinzenalmente</label>
+        <label class="oi"><input type="radio" name="r23" value="Raramente"/>Raramente</label>
+        <label class="oi"><input type="radio" name="r23" value="Nunca"/>Nunca</label>
+      </div></div>
+    <div class="pq"><div class="ql"><span class="qn">24</span>Fazem churrasco? Isso é importante para o projeto de vocês?</div>
+      <div class="og">
+        <label class="oi"><input type="radio" name="r24" value="Sim, é essencial"/>Sim, é essencial</label>
+        <label class="oi"><input type="radio" name="r24" value="Às vezes"/>Às vezes</label>
+        <label class="oi"><input type="radio" name="r24" value="Não é prioridade"/>Não é prioridade</label>
+      </div>
+      <input type="text" id="f24b" placeholder="Detalhe se necessário..." style="margin-top:8px;"/></div>
+    <div class="nb">
+      <button type="button" class="btn bp" onclick="pv(3)">‹ Anterior</button>
+      <span class="mc">Módulo 3 de 11</span>
+      <button type="button" class="btn bn" onclick="nx(3)">Próximo ›</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MÓDULO IV ══ -->
+<div class="mod" id="m4">
+  <div class="mh"><div class="mn">IV</div><div class="mt">Hobbies, Lazer e Estilo de Vida</div></div>
+  <div class="mb">
+    <div class="pq"><div class="ql"><span class="qn">25</span>Quais são os hobbies de cada morador?<span class="req">*</span></div>
+      <div class="qh">Ex.: leitura, jogos, música, esportes, culinária, arte, costura, coleções.</div>
+      <textarea id="f25"></textarea></div>
+    <div class="pq"><div class="ql"><span class="qn">26</span>Praticam atividade física em casa? Precisam de espaço para isso?</div>
+      <div class="og">
+        <label class="oi"><input type="radio" name="r26" value="Sim — espaço dedicado"/>Sim — espaço dedicado</label>
+        <label class="oi"><input type="radio" name="r26" value="Às vezes — canto integrado resolve"/>Às vezes — canto integrado</label>
+        <label class="oi"><input type="radio" name="r26" value="Não praticamos em casa"/>Não praticamos em casa</label>
+      </div>
+      <input type="text" id="f26b" placeholder="Detalhe se necessário..." style="margin-top:8px;"/></div>
+    <div class="pq"><div class="ql"><span class="qn">27</span>Têm hábito de ouvir música em casa? Gostariam de um sistema de som integrado?</div>
+      <div class="og">
+        <label class="oi"><input type="radio" name="r27" value="Sim, é muito importante"/>Sim, é muito importante</label>
+        <label class="oi"><input type="radio" name="r27" value="Às vezes"/>Às vezes</label>
+        <label class="oi"><input type="radio" name="r27" value="Não é prioridade"/>Não é prioridade</label>
+      </div></div>
+    <div class="pq"><div class="ql"><span class="qn">28</span>Apreciam vinhos, cervejas artesanais ou gostam de montar um bar em casa?</div>
+      <div class="og">
+        <label class="oi"><input type="radio" name="r28" value="Sim, adoramos — é parte do projeto"/>Sim, adoramos</label>
+        <label class="oi"><input type="radio" name="r28" value="Às vezes"/>Às vezes</label>
+        <label class="oi"><input type="radio" name="r28" value="Não é nosso perfil"/>Não é nosso perfil</label>
+      </div></div>
+    <div class="pq"><div class="ql"><span class="qn">29</span>Gostam de plantas? Gostariam de jardim, horta ou parede verde?</div>
+      <div class="og">
+        <label class="oi"><input type="checkbox" name="c29" value="Jardim externo"/>Jardim externo</label>
+        <label class="oi"><input type="checkbox" name="c29" value="Horta"/>Horta</label>
+        <label class="oi"><input type="checkbox" name="c29" value="Parede verde interna"/>Parede verde interna</label>
+        <label class="oi"><input type="checkbox" name="c29" value="Plantas em vasos"/>Plantas em vasos</label>
+        <label class="oi"><input type="checkbox" name="c29" value="Não curto muito"/>Não curto muito</label>
+      </div></div>
+    <div class="pq"><div class="ql"><span class="qn">30</span>Têm referências de viagens ou lugares que admiram esteticamente?</div>
+      <textarea id="f30" rows="2"></textarea></div>
+    <div class="pq"><div class="ql"><span class="qn">31</span>Referências visuais (Pinterest, Instagram, fotos)</div>
+      <textarea id="f31" placeholder="Cole links ou descreva imagens que admiram..."></textarea></div>
+    <div class="nb">
+      <button type="button" class="btn bp" onclick="pv(4)">‹ Anterior</button>
+      <span class="mc">Módulo 4 de 11</span>
+      <button type="button" class="btn bn" onclick="nx(4)">Próximo ›</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MÓDULO V ══ -->
+<div class="mod" id="m5">
+  <div class="mh"><div class="mn">V</div><div class="mt">Programa de Necessidades — Ambientes</div></div>
+  <div class="mb">
+    <p class="qh" style="margin-bottom:14px;">Defina a prioridade de cada ambiente. Isso orienta as decisões de partido arquitetônico.</p>
+    <div class="sub">5.1 Tabela de Ambientes</div>
+    <div class="tw">
+      <table><thead><tr><th>Ambiente</th><th style="text-align:center;width:105px;">Indispensável</th><th style="text-align:center;width:95px;">Desejável</th><th style="text-align:center;width:115px;">Não necessário</th><th>Observações</th></tr></thead>
+      <tbody id="ptb"></tbody></table>
+    </div>
+    <hr class="div"/>
+    <div class="sub">5.2 Detalhamento por Ambiente</div>
+    <div class="pq"><div class="ql"><span class="qn">32</span>A cozinha deve ser integrada à sala ou fechada?<span class="req">*</span></div>
+      <div class="og">
+        <label class="oi"><input type="radio" name="r32" value="Totalmente integrada (open concept)"/>Totalmente integrada (open concept)</label>
+        <label class="oi"><input type="radio" name="r32" value="Semi-integrada (com bancada separadora)"/>Semi-integrada</label>
+        <label class="oi"><input type="radio" name="r32" value="Fechada"/>Fechada</label>
+      </div></div>
+    <div class="pq"><div class="ql"><span class="qn">33</span>Home office: precisam de espaço dedicado ou um canto integrado resolve?</div>
+      <div class="og">
+        <label class="oi"><input type="radio" name="r33" value="Sala exclusiva de home office"/>Sala exclusiva de home office</label>
+        <label class="oi"><input type="radio" name="r33" value="Canto integrado ao quarto"/>Canto integrado ao quarto</label>
+        <label class="oi"><input type="radio" name="r33" value="Canto integrado à sala"/>Canto integrado à sala</label>
+        <label class="oi"><input type="radio" name="r33" value="Não precisamos"/>Não precisamos</label>
+      </div></div>
+    <div class="pq"><div class="ql"><span class="qn">34</span>Quantos dormitórios? Descreva o perfil de uso de cada um.<span class="req">*</span></div>
+      <div class="qh">Ex.: "1 suíte master + 1 quarto de hóspedes que pode virar quarto de bebê no futuro."</div>
+      <textarea id="f34"></textarea></div>
+    <div class="pq"><div class="ql"><span class="qn">35</span>A suíte master: closet dedicado ou armário embutido?</div>
+      <div class="og">
+        <label class="oi"><input type="radio" name="r35" value="Closet walk-in (espaço próprio)"/>Closet walk-in</label>
+        <label class="oi"><input type="radio" name="r35" value="Closet compacto integrado ao quarto"/>Closet compacto integrado</label>
+        <label class="oi"><input type="radio" name="r35" value="Armário embutido"/>Armário embutido</label>
+      </div></div>
+    <div class="pq"><div class="ql"><span class="qn">36</span>Varanda ou área externa é importante para vocês?</div>
+      <div class="og">
+        <label class="oi"><input type="radio" name="r36" value="Sim, é essencial"/>Sim, é essencial</label>
+        <label class="oi"><input type="radio" name="r36" value="Seria bom ter"/>Seria bom ter</label>
+        <label class="oi"><input type="radio" name="r36" value="Não é prioridade"/>Não é prioridade</label>
+      </div>
+      <input type="text" id="f36b" placeholder="Descreva o uso desejado: tomar café, receber amigos, jardim..." style="margin-top:8px;"/></div>
+    <div class="pq"><div class="ql"><span class="qn">37</span>Garagem: para quantos veículos? Preferem fechada, coberta ou descoberta?</div>
+      <div class="og">
+        <label class="oi"><input type="radio" name="r37" value="Fechada (portão)"/>Fechada (portão)</label>
+        <label class="oi"><input type="radio" name="r37" value="Coberta (sem portão)"/>Coberta (sem portão)</label>
+        <label class="oi"><input type="radio" name="r37" value="Descoberta"/>Descoberta</label>
+      </div>
+      <input type="text" id="f37b" placeholder="Número de vagas e observações..." style="margin-top:8px;"/></div>
+    <div class="pq"><div class="ql"><span class="qn">38</span>Piscina: faz parte do projeto?</div>
+      <div class="og">
+        <label class="oi"><input type="radio" name="r38" value="Sim, é essencial"/>Sim, é essencial</label>
+        <label class="oi"><input type="radio" name="r38" value="Seria bom se couber no orçamento"/>Seria bom se couber</label>
+        <label class="oi"><input type="radio" name="r38" value="Não"/>Não</label>
+      </div>
+      <input type="text" id="f38b" placeholder="Se sim: formato, dimensões, aquecimento, borda infinita, prainha, cascata..." style="margin-top:8px;"/></div>
+    <div class="nb">
+      <button type="button" class="btn bp" onclick="pv(5)">‹ Anterior</button>
+      <span class="mc">Módulo 5 de 11</span>
+      <button type="button" class="btn bn" onclick="nx(5)">Próximo ›</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MÓDULO VI ══ -->
+<div class="mod" id="m6">
+  <div class="mh"><div class="mn">VI</div><div class="mt">Estilo Arquitetônico e Estética</div></div>
+  <div class="mb">
+    <div class="pq"><div class="ql"><span class="qn">39</span>Qual estilo arquitetônico mais agrada a vocês?<span class="req">*</span></div>
+      <div class="og">
+        <label class="oi"><input type="checkbox" name="c39" value="Moderno / Contemporâneo"/>Moderno / Contemporâneo</label>
+        <label class="oi"><input type="checkbox" name="c39" value="Minimalista"/>Minimalista</label>
+        <label class="oi"><input type="checkbox" name="c39" value="Industrial"/>Industrial</label>
+        <label class="oi"><input type="checkbox" name="c39" value="Escandinavo"/>Escandinavo</label>
+        <label class="oi"><input type="checkbox" name="c39" value="Orgânico / Biofílico"/>Orgânico / Biofílico</label>
+        <label class="oi"><input type="checkbox" name="c39" value="Rústico / Orgânico"/>Rústico / Orgânico</label>
+        <label class="oi"><input type="checkbox" name="c39" value="Clássico / Neoclássico"/>Clássico / Neoclássico</label>
+      </div>
+      <input type="text" id="f39b" placeholder="Outro estilo: descreva" style="margin-top:8px;"/></div>
+    <div class="pq"><div class="ql"><span class="qn">40</span>Em relação às cores internas, o que mais agrada?<span class="req">*</span></div>
+      <div class="og">
+        <label class="oi"><input type="radio" name="r40" value="Neutros (branco, off-white, cinza)"/>Neutros (branco, off-white, cinza)</label>
+        <label class="oi"><input type="radio" name="r40" value="Tons terrosos e quentes"/>Tons terrosos e quentes</label>
+        <label class="oi"><input type="radio" name="r40" value="Cores marcantes em algum ambiente"/>Cores marcantes em algum ambiente</label>
+        <label class="oi"><input type="radio" name="r40" value="Tudo escuro e sofisticado"/>Tudo escuro e sofisticado</label>
+      </div></div>
+    <div class="pq"><div class="ql"><span class="qn">41</span>Preferem ambientes com muita luz natural e amplitude ou mais aconchegantes?</div>
+      <div class="og">
+        <label class="oi"><input type="radio" name="r41" value="Muita luz natural e amplitude"/>Muita luz natural e amplitude</label>
+        <label class="oi"><input type="radio" name="r41" value="Aconchegantes e intimistas"/>Aconchegantes e intimistas</label>
+        <label class="oi"><input type="radio" name="r41" value="Equilíbrio entre os dois"/>Equilíbrio entre os dois</label>
+      </div></div>
+    <div class="pq"><div class="ql"><span class="qn">42</span>Qual tipo de iluminação artificial preferem?</div>
+      <div class="og">
+        <label class="oi"><input type="checkbox" name="c42" value="Luz quente e difusa"/>Luz quente e difusa</label>
+        <label class="oi"><input type="checkbox" name="c42" value="Spots embutidos"/>Spots embutidos</label>
+        <label class="oi"><input type="checkbox" name="c42" value="Pendentes decorativos"/>Pendentes decorativos</label>
+        <label class="oi"><input type="checkbox" name="c42" value="Fitas de LED indireta"/>Fitas de LED indireta</label>
+        <label class="oi"><input type="checkbox" name="c42" value="Iluminação cênica"/>Iluminação cênica</label>
+        <label class="oi"><input type="checkbox" name="c42" value="Luz fria e intensa"/>Luz fria e intensa</label>
+      </div></div>
+    <div class="pq"><div class="ql"><span class="qn">43</span>Gostam de texturas e elementos especiais nas paredes?</div>
+      <div class="og">
+        <label class="oi"><input type="checkbox" name="c43" value="Revestimento 3D"/>Revestimento 3D</label>
+        <label class="oi"><input type="checkbox" name="c43" value="Tijolinho aparente"/>Tijolinho aparente</label>
+        <label class="oi"><input type="checkbox" name="c43" value="Papel de parede"/>Papel de parede</label>
+        <label class="oi"><input type="checkbox" name="c43" value="Madeira ripada"/>Madeira ripada</label>
+        <label class="oi"><input type="checkbox" name="c43" value="Pedra natural"/>Pedra natural</label>
+        <label class="oi"><input type="checkbox" name="c43" value="Cimento queimado"/>Cimento queimado</label>
+        <label class="oi"><input type="checkbox" name="c43" value="Somente pintura"/>Somente pintura</label>
+      </div></div>
+    <div class="pq"><div class="ql"><span class="qn">44</span>Preferência de piso predominante interno?</div>
+      <div class="og">
+        <label class="oi"><input type="checkbox" name="c44" value="Porcelanato grande formato"/>Porcelanato grande formato</label>
+        <label class="oi"><input type="checkbox" name="c44" value="Porcelanato médio"/>Porcelanato médio</label>
+        <label class="oi"><input type="checkbox" name="c44" value="Cerâmica"/>Cerâmica</label>
+        <label class="oi"><input type="checkbox" name="c44" value="Madeira (assoalho)"/>Madeira (assoalho)</label>
+        <label class="oi"><input type="checkbox" name="c44" value="Vinílico (SPC/LVT)"/>Vinílico (SPC/LVT)</label>
+        <label class="oi"><input type="checkbox" name="c44" value="Mármore / Pedra natural"/>Mármore / Pedra natural</label>
+        <label class="oi"><input type="checkbox" name="c44" value="Cimento queimado"/>Cimento queimado</label>
+      </div></div>
+    <div class="nb">
+      <button type="button" class="btn bp" onclick="pv(6)">‹ Anterior</button>
+      <span class="mc">Módulo 6 de 11</span>
+      <button type="button" class="btn bn" onclick="nx(6)">Próximo ›</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MÓDULO VII ══ -->
+<div class="mod" id="m7">
+  <div class="mh"><div class="mn">VII</div><div class="mt">Fachada e Áreas Externas</div></div>
+  <div class="mb">
+    <div class="pq"><div class="ql"><span class="qn">45</span>Qual estilo de fachada mais agrada?</div>
+      <div class="og">
+        <label class="oi"><input type="checkbox" name="c45" value="Moderno / Contemporâneo"/>Moderno / Contemporâneo</label>
+        <label class="oi"><input type="checkbox" name="c45" value="Clássico / Neoclássico"/>Clássico / Neoclássico</label>
+        <label class="oi"><input type="checkbox" name="c45" value="Rústico"/>Rústico</label>
+        <label class="oi"><input type="checkbox" name="c45" value="Minimalista"/>Minimalista</label>
+        <label class="oi"><input type="checkbox" name="c45" value="Industrial"/>Industrial</label>
+      </div></div>
+    <div class="pq"><div class="ql"><span class="qn">46</span>Preferência de revestimentos para a fachada</div>
+      <div class="og">
+        <label class="oi"><input type="checkbox" name="c46" value="Porcelanato"/>Porcelanato</label>
+        <label class="oi"><input type="checkbox" name="c46" value="Pedras naturais"/>Pedras naturais</label>
+        <label class="oi"><input type="checkbox" name="c46" value="Cimento queimado"/>Cimento queimado</label>
+        <label class="oi"><input type="checkbox" name="c46" value="Tijolinho aparente"/>Tijolinho aparente</label>
+        <label class="oi"><input type="checkbox" name="c46" value="Madeira / deck"/>Madeira / deck</label>
+        <label class="oi"><input type="checkbox" name="c46" value="Pintura texturizada"/>Pintura texturizada</label>
+        <label class="oi"><input type="checkbox" name="c46" value="Misto"/>Misto</label>
+      </div></div>
+    <div class="pq"><div class="ql"><span class="qn">47</span>Preferência de cor da fachada</div>
+      <div class="og">
+        <label class="oi"><input type="radio" name="r47" value="Clara"/>Clara</label>
+        <label class="oi"><input type="radio" name="r47" value="Escura"/>Escura</label>
+        <label class="oi"><input type="radio" name="r47" value="Mista"/>Mista</label>
+      </div>
+      <input type="text" id="f47b" placeholder="Descreva a cor ou referência de cor" style="margin-top:8px;"/></div>
+    <div class="pq"><div class="ql"><span class="qn">48</span>Iluminação de fachada</div>
+      <div class="og">
+        <label class="oi"><input type="radio" name="r48" value="Sim, é importante"/>Sim, é importante</label>
+        <label class="oi"><input type="radio" name="r48" value="Não é prioridade"/>Não é prioridade</label>
+      </div></div>
+    <div class="pq"><div class="ql"><span class="qn">49</span>Muro e gradil: preferências de material, cor e estilo?</div>
+      <textarea id="f49" rows="2"></textarea></div>
+    <div class="pq"><div class="ql"><span class="qn">50</span>Área externa / jardim: qual o uso desejado?</div>
+      <textarea id="f50"></textarea></div>
+    <div class="nb">
+      <button type="button" class="btn bp" onclick="pv(7)">‹ Anterior</button>
+      <span class="mc">Módulo 7 de 11</span>
+      <button type="button" class="btn bn" onclick="nx(7)">Próximo ›</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MÓDULO VIII ══ -->
+<div class="mod" id="m8">
+  <div class="mh"><div class="mn">VIII</div><div class="mt">Cozinha e Área Gourmet</div></div>
+  <div class="mb">
+    <div class="sub">8.1 Eletrodomésticos — Cozinha</div>
+    <p class="qh" style="margin-bottom:10px;">Informe marca/modelo, especificação e se é existente ou novo.</p>
+    <div class="tw">
+      <table><thead><tr><th>Equipamento</th><th>Marca / Modelo</th><th>Especificação</th><th>Situação</th></tr></thead>
+      <tbody id="etb"></tbody></table>
+    </div>
+    <hr class="div"/>
+    <div class="pq"><div class="ql"><span class="qn">51</span>Fogão / Cooktop: tipo e energia?</div>
+      <div class="og">
+        <label class="oi"><input type="checkbox" name="c51" value="Cooktop a gás"/>Cooktop a gás</label>
+        <label class="oi"><input type="checkbox" name="c51" value="Cooktop por indução"/>Cooktop por indução</label>
+        <label class="oi"><input type="checkbox" name="c51" value="Cooktop vitrocerâmico"/>Cooktop vitrocerâmico</label>
+        <label class="oi"><input type="checkbox" name="c51" value="Fogão de piso a gás"/>Fogão de piso a gás</label>
+        <label class="oi"><input type="checkbox" name="c51" value="Fogão embutido"/>Fogão embutido</label>
+      </div></div>
+    <div class="g2">
+      <div class="pq"><div class="ql"><span class="qn">52</span>Quantidade de bocas</div>
+        <div class="og" style="grid-template-columns:repeat(4,1fr);">
+          <label class="oi"><input type="radio" name="r52" value="4"/>4</label>
+          <label class="oi"><input type="radio" name="r52" value="5"/>5</label>
+          <label class="oi"><input type="radio" name="r52" value="6"/>6</label>
+          <label class="oi"><input type="radio" name="r52" value="Outra"/>Outra</label>
+        </div></div>
+      <div class="pq"><div class="ql"><span class="qn">53</span>Forno: funcionamento</div>
+        <div class="og">
+          <label class="oi"><input type="radio" name="r53" value="Gás"/>Gás</label>
+          <label class="oi"><input type="radio" name="r53" value="Elétrico"/>Elétrico</label>
+          <label class="oi"><input type="radio" name="r53" value="Flexível"/>Flexível</label>
+        </div></div>
+    </div>
+    <div class="pq"><div class="ql"><span class="qn">54</span>Forno: local</div>
+      <div class="og">
+        <label class="oi"><input type="radio" name="r54" value="Torre de equipamento"/>Torre de equipamento</label>
+        <label class="oi"><input type="radio" name="r54" value="Sob cooktop"/>Sob cooktop</label>
+        <label class="oi"><input type="radio" name="r54" value="Parede"/>Parede</label>
+      </div></div>
+    <div class="g2">
+      <div class="pq"><div class="ql"><span class="qn">55</span>Coifa: tipo</div>
+        <div class="og">
+          <label class="oi"><input type="radio" name="r55" value="Depuração"/>Depuração</label>
+          <label class="oi"><input type="radio" name="r55" value="Exaustão"/>Exaustão</label>
+        </div></div>
+      <div class="pq"><div class="ql"><span class="qn">56</span>Coifa: local</div>
+        <div class="og">
+          <label class="oi"><input type="radio" name="r56" value="Sobre o fogão exposta"/>Sobre o fogão exposta</label>
+          <label class="oi"><input type="radio" name="r56" value="Sobre o fogão embutida"/>Sobre o fogão embutida</label>
+          <label class="oi"><input type="radio" name="r56" value="Embutida na bancada"/>Embutida na bancada</label>
+        </div></div>
+    </div>
+    <div class="g2">
+      <div class="pq"><div class="ql"><span class="qn">57</span>Geladeira: modelo</div>
+        <div class="og">
+          <label class="oi"><input type="radio" name="r57" value="Duplex"/>Duplex</label>
+          <label class="oi"><input type="radio" name="r57" value="Side by Side"/>Side by Side</label>
+          <label class="oi"><input type="radio" name="r57" value="French Door"/>French Door</label>
+        </div></div>
+      <div class="pq"><div class="ql"><span class="qn">58</span>Geladeira: ponto de água</div>
+        <div class="og">
+          <label class="oi"><input type="radio" name="r58" value="Sim"/>Sim</label>
+          <label class="oi"><input type="radio" name="r58" value="Não"/>Não</label>
+        </div></div>
+    </div>
+    <div class="pq"><div class="ql"><span class="qn">59</span>Lava-louças: tipo</div>
+      <div class="og">
+        <label class="oi"><input type="radio" name="r59" value="Aparente"/>Aparente</label>
+        <label class="oi"><input type="radio" name="r59" value="Oculta"/>Oculta</label>
+        <label class="oi"><input type="radio" name="r59" value="Não quero"/>Não quero</label>
+      </div></div>
+    <div class="g2">
+      <div class="pq"><div class="ql"><span class="qn">60</span>Cubas: tipo</div>
+        <div class="og">
+          <label class="oi"><input type="checkbox" name="c60t" value="Embutida"/>Embutida</label>
+          <label class="oi"><input type="checkbox" name="c60t" value="Sobreposta"/>Sobreposta</label>
+        </div></div>
+      <div class="pq"><div class="ql"><span class="qn">61</span>Cubas: material</div>
+        <div class="og">
+          <label class="oi"><input type="checkbox" name="c60m" value="Inox"/>Inox</label>
+          <label class="oi"><input type="checkbox" name="c60m" value="Pedra"/>Pedra</label>
+          <label class="oi"><input type="checkbox" name="c60m" value="Sintético"/>Sintético</label>
+          <label class="oi"><input type="checkbox" name="c60m" value="Louça"/>Louça</label>
+        </div></div>
+    </div>
+    <div class="pq"><div class="ql"><span class="qn">62</span>Bancadas: material preferido</div>
+      <div class="og">
+        <label class="oi"><input type="radio" name="r62" value="Inox"/>Inox</label>
+        <label class="oi"><input type="radio" name="r62" value="Granito"/>Granito</label>
+        <label class="oi"><input type="radio" name="r62" value="Porcelanato"/>Porcelanato</label>
+        <label class="oi"><input type="radio" name="r62" value="Mármore"/>Mármore</label>
+        <label class="oi"><input type="radio" name="r62" value="Sintético (Silestone / Dekton)"/>Sintético</label>
+      </div></div>
+    <div class="g2">
+      <div class="pq"><div class="ql"><span class="qn">63</span>Bancada para refeições rápidas (ilha / balcão)</div>
+        <div class="og">
+          <label class="oi"><input type="radio" name="r63" value="Sim"/>Sim</label>
+          <label class="oi"><input type="radio" name="r63" value="Não"/>Não</label>
+        </div></div>
+      <div class="pq"><div class="ql"><span class="qn">64</span>Armários: conceito</div>
+        <div class="og">
+          <label class="oi"><input type="radio" name="r64" value="Clássico"/>Clássico</label>
+          <label class="oi"><input type="radio" name="r64" value="Moderno"/>Moderno</label>
+          <label class="oi"><input type="radio" name="r64" value="Moderno com cores discretas"/>Moderno discreto</label>
+        </div></div>
+    </div>
+    <div class="pq"><div class="ql"><span class="qn">65</span>Armários: acabamento</div>
+      <div class="og">
+        <label class="oi"><input type="checkbox" name="c65" value="Laca fosca"/>Laca fosca</label>
+        <label class="oi"><input type="checkbox" name="c65" value="Laca brilho"/>Laca brilho</label>
+        <label class="oi"><input type="checkbox" name="c65" value="Lâmina natural"/>Lâmina natural</label>
+        <label class="oi"><input type="checkbox" name="c65" value="MDF texturizado"/>MDF texturizado</label>
+      </div></div>
+    <hr class="div"/>
+    <div class="sub">8.2 Área Gourmet / Churrasqueira</div>
+    <div class="pq"><div class="ql"><span class="qn">66</span>A área gourmet é prioridade no projeto?</div>
+      <textarea id="f66"></textarea></div>
+    <div class="pq"><div class="ql"><span class="qn">67</span>Churrasqueira: tipo</div>
+      <div class="og">
+        <label class="oi"><input type="checkbox" name="c67" value="Carvão"/>Carvão</label>
+        <label class="oi"><input type="checkbox" name="c67" value="Gás"/>Gás</label>
+        <label class="oi"><input type="checkbox" name="c67" value="Elétrica"/>Elétrica</label>
+        <label class="oi"><input type="checkbox" name="c67" value="Forno de pizza integrado"/>Forno de pizza integrado</label>
+      </div></div>
+    <div class="g2">
+      <div class="pq"><div class="ql"><span class="qn">68</span>Fogão / Cooktop no gourmet</div>
+        <div class="og"><label class="oi"><input type="radio" name="r68" value="Sim"/>Sim</label><label class="oi"><input type="radio" name="r68" value="Não"/>Não</label></div></div>
+      <div class="pq"><div class="ql"><span class="qn">69</span>Freezer / Geladeira no gourmet</div>
+        <div class="og"><label class="oi"><input type="radio" name="r69" value="Sim"/>Sim</label><label class="oi"><input type="radio" name="r69" value="Não"/>Não</label></div></div>
+    </div>
+    <div class="pq"><div class="ql"><span class="qn">70</span>Coifa no gourmet</div>
+      <div class="og">
+        <label class="oi"><input type="radio" name="r70" value="Sim"/>Sim</label>
+        <label class="oi"><input type="radio" name="r70" value="Não — espaço aberto"/>Não — espaço aberto</label>
+      </div></div>
+    <div class="nb">
+      <button type="button" class="btn bp" onclick="pv(8)">‹ Anterior</button>
+      <span class="mc">Módulo 8 de 11</span>
+      <button type="button" class="btn bn" onclick="nx(8)">Próximo ›</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MÓDULO IX ══ -->
+<div class="mod" id="m9">
+  <div class="mh"><div class="mn">IX</div><div class="mt">Banheiros e Áreas Molhadas</div></div>
+  <div class="mb">
+    <p class="qh" style="margin-bottom:14px;">Preencha para cada banheiro. Itens não aplicáveis: deixar em branco.</p>
+    <div class="tw">
+      <table><thead><tr><th>Item</th><th style="text-align:center;width:115px;">Banheiro Social</th><th style="text-align:center;width:115px;">Banheiro Gourmet</th><th style="text-align:center;width:115px;">Suíte Superior</th><th style="text-align:center;width:115px;">Suíte Master</th></tr></thead>
+      <tbody id="btb"></tbody></table>
+    </div>
+    <div class="pq" style="margin-top:20px;"><div class="ql"><span class="qn">71</span>Observações específicas por banheiro</div>
+      <textarea id="f71"></textarea></div>
+    <div class="nb">
+      <button type="button" class="btn bp" onclick="pv(9)">‹ Anterior</button>
+      <span class="mc">Módulo 9 de 11</span>
+      <button type="button" class="btn bn" onclick="nx(9)">Próximo ›</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MÓDULO X ══ -->
+<div class="mod" id="m10">
+  <div class="mh"><div class="mn">X</div><div class="mt">Tecnologia, Automação e Sustentabilidade</div></div>
+  <div class="mb">
+    <div class="pq"><div class="ql"><span class="qn">72</span>Têm interesse em automação residencial (smart home)?</div>
+      <div class="og">
+        <label class="oi"><input type="checkbox" name="c72" value="Iluminação automatizada"/>Iluminação automatizada</label>
+        <label class="oi"><input type="checkbox" name="c72" value="Sistema de som integrado"/>Sistema de som integrado</label>
+        <label class="oi"><input type="checkbox" name="c72" value="Climatização inteligente"/>Climatização inteligente</label>
+        <label class="oi"><input type="checkbox" name="c72" value="Câmeras de segurança (CFTV)"/>Câmeras de segurança</label>
+        <label class="oi"><input type="checkbox" name="c72" value="Cortinas motorizadas"/>Cortinas motorizadas</label>
+        <label class="oi"><input type="checkbox" name="c72" value="Fechaduras digitais"/>Fechaduras digitais</label>
+        <label class="oi"><input type="checkbox" name="c72" value="Interfone / vídeo porteiro"/>Interfone / vídeo porteiro</label>
+        <label class="oi"><input type="checkbox" name="c72" value="Não tenho interesse"/>Não tenho interesse</label>
+      </div></div>
+    <div class="pq"><div class="ql"><span class="qn">73</span>Têm interesse em energia solar (sistema fotovoltaico)?</div>
+      <div class="og">
+        <label class="oi"><input type="radio" name="r73" value="Sim, é uma prioridade"/>Sim, é uma prioridade</label>
+        <label class="oi"><input type="radio" name="r73" value="Se couber no orçamento"/>Se couber no orçamento</label>
+        <label class="oi"><input type="radio" name="r73" value="Não por enquanto"/>Não por enquanto</label>
+      </div></div>
+    <div class="pq"><div class="ql"><span class="qn">74</span>Têm interesse em soluções sustentáveis?</div>
+      <div class="og">
+        <label class="oi"><input type="checkbox" name="c74" value="Reúso de água da chuva"/>Reúso de água da chuva</label>
+        <label class="oi"><input type="checkbox" name="c74" value="Ventilação natural passiva"/>Ventilação natural passiva</label>
+        <label class="oi"><input type="checkbox" name="c74" value="Telhado verde"/>Telhado verde</label>
+        <label class="oi"><input type="checkbox" name="c74" value="Materiais de baixo impacto"/>Materiais de baixo impacto</label>
+        <label class="oi"><input type="checkbox" name="c74" value="Iluminação LED total"/>Iluminação LED total</label>
+        <label class="oi"><input type="checkbox" name="c74" value="Não é prioridade agora"/>Não é prioridade agora</label>
+      </div></div>
+    <div class="pq"><div class="ql"><span class="qn">75</span>Já possuem profissionais contratados para projetos complementares?</div>
+      <div class="qh">Informe se já têm: estrutural, hidráulico, elétrico, topografia, paisagismo.</div>
+      <textarea id="f75" rows="2"></textarea></div>
+    <div class="nb">
+      <button type="button" class="btn bp" onclick="pv(10)">‹ Anterior</button>
+      <span class="mc">Módulo 10 de 11</span>
+      <button type="button" class="btn bn" onclick="nx(10)">Próximo ›</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MÓDULO XI ══ -->
+<div class="mod" id="m11">
+  <div class="mh"><div class="mn">XI</div><div class="mt">Orçamento, Prazo e Prioridades</div></div>
+  <div class="mb">
+    <p class="qh" style="margin-bottom:16px;">Todas as informações financeiras são tratadas com total sigilo.</p>
+    <div class="g2">
+      <div class="pq"><div class="ql"><span class="qn">76</span>Investimento disponível para a obra (R$)<span class="req">*</span></div>
+        <input type="text" id="f76" placeholder="R$ 0,00"/></div>
+      <div class="pq"><div class="ql"><span class="qn">77</span>Investimento para mobiliário e decoração (R$)</div>
+        <input type="text" id="f77" placeholder="R$ 0,00"/></div>
+    </div>
+    <div class="g2">
+      <div class="pq"><div class="ql"><span class="qn">78</span>Investimento para marcenaria (R$)</div>
+        <input type="text" id="f78" placeholder="R$ 0,00"/></div>
+      <div class="pq"><div class="ql"><span class="qn">79</span>Investimento para paisagismo / externo (R$)</div>
+        <input type="text" id="f79" placeholder="R$ 0,00"/></div>
+    </div>
+    <div class="pq"><div class="ql"><span class="qn">80</span>Pretende financiar parte da obra?</div>
+      <div class="og">
+        <label class="oi"><input type="radio" name="r80" value="Sim — FGTS / crédito habitacional"/>Sim — FGTS / crédito habitacional</label>
+        <label class="oi"><input type="radio" name="r80" value="Não — recurso próprio"/>Não — recurso próprio</label>
+        <label class="oi"><input type="radio" name="r80" value="Ainda estou avaliando"/>Ainda estou avaliando</label>
+      </div></div>
+    <div class="pq"><div class="ql"><span class="qn">81</span>Qual o prazo estimado para início das obras?</div>
+      <div class="og">
+        <label class="oi"><input type="radio" name="r81" value="Imediato (menos de 3 meses)"/>Imediato (menos de 3 meses)</label>
+        <label class="oi"><input type="radio" name="r81" value="Em 3 a 6 meses"/>Em 3 a 6 meses</label>
+        <label class="oi"><input type="radio" name="r81" value="Em 6 a 12 meses"/>Em 6 a 12 meses</label>
+        <label class="oi"><input type="radio" name="r81" value="Ainda não definido"/>Ainda não definido</label>
+      </div></div>
+    <div class="pq"><div class="ql"><span class="qn">82</span>O que definitivamente NÃO PODE FALTAR no projeto de vocês?<span class="req">*</span></div>
+      <div class="qh">Seja específico. Ex.: "Closet para ela é essencial", "Varanda com churrasqueira é prioridade máxima".</div>
+      <textarea id="f82"></textarea></div>
+    <div class="pq"><div class="ql"><span class="qn">83</span>Existe algo que vocês definitivamente NÃO GOSTAM em casas ou projetos?</div>
+      <textarea id="f83"></textarea></div>
+    <div class="pq"><div class="ql"><span class="qn">84</span>O que vocês mais valorizam no projeto?</div>
+      <div class="og">
+        <label class="oi"><input type="checkbox" name="c84" value="Funcionalidade e praticidade no dia a dia"/>Funcionalidade e praticidade</label>
+        <label class="oi"><input type="checkbox" name="c84" value="Estética e identidade visual"/>Estética e identidade visual</label>
+        <label class="oi"><input type="checkbox" name="c84" value="Tecnologia e inovação"/>Tecnologia e inovação</label>
+        <label class="oi"><input type="checkbox" name="c84" value="Sustentabilidade e eficiência energética"/>Sustentabilidade</label>
+        <label class="oi"><input type="checkbox" name="c84" value="Custo-benefício e durabilidade dos materiais"/>Custo-benefício</label>
+      </div></div>
+    <div class="pq"><div class="ql"><span class="qn">85</span>Alguma observação, desejo ou necessidade especial não abordada acima?</div>
+      <textarea id="f85" rows="5"></textarea></div>
+    <hr class="div"/>
+    <div class="decl">
+      <strong>Declaração:</strong> Declaro que as informações prestadas neste briefing são verdadeiras e representam minhas preferências e necessidades para o projeto. Estou ciente de que alterações substanciais após a aprovação do estudo preliminar poderão implicar em revisão de escopo e honorários.
+    </div>
+    <div class="pq">
+      <label class="oi" style="max-width:100%;">
+        <input type="checkbox" id="aceite"/>
+        <span>Li e concordo com a declaração acima<span class="req">*</span></span>
+      </label>
+    </div>
+    <div class="loading" id="loading">
+      <div class="spinner"></div>
+      <p style="color:#888;font-size:.85rem;">Enviando briefing...</p>
+    </div>
+    <div class="nb">
+      <button type="button" class="btn bp" onclick="pv(11)">‹ Anterior</button>
+      <span class="mc">Módulo 11 de 11</span>
+      <button type="button" class="btn bs" id="btnEnviar" onclick="enviar()">✉ Enviar Briefing</button>
+    </div>
+  </div>
+</div>
+
+<!-- SUCESSO -->
+<div class="ss" id="suc">
+  <div class="ss-logo">DONARE</div>
+  <div class="ss-sub">Arquitetura &amp; Interiores</div>
+  <div style="font-size:3.5rem;margin-bottom:20px;">✅</div>
+  <h2>Briefing enviado com sucesso!</h2>
+  <p>Obrigado por dedicar seu tempo a este briefing.<br>Suas respostas são a matéria-prima do projeto dos seus sonhos.<br><br>Nossa equipe entrará em contato em breve.</p>
+  <p style="margin-top:24px;font-size:.72rem;color:#bbb;letter-spacing:1px;">@donarearquitetura | donare@donare.com.br</p>
+</div>
+
+</div><!-- /ct -->
+
+<script>
+const PROG=['Sala de estar','Sala de jantar integrada','Cozinha','Area gourmet / churrasqueira',
+  'Suite master com banheiro','Closet / walk-in','Dormitorio 2','Dormitorio 3 / hospedes',
+  'Banheiro social','Home office / sala de estudos','Area de servico','Varanda / terraco',
+  'Garagem','Piscina','Jardim / paisagismo','Deposito / despensa'];
+
+const ELETROS=['Fogao / Cooktop','Forno embutido','Coifa / Depurador','Micro-ondas',
+  'Geladeira / Refrigerador','Freezer vertical','Lava-loucas','Purificador / Bebedouro',
+  'Maquina de cafe / Cafeteira','Adega / Cervejeira'];
+
+const BAN=['Piso (mesmo dos outros / outro)','Revestimento especial parede',
+  'Bacia - Tipo (convencional / suspensa)','Valvula de descarga (Hydra / caixa acoplada)',
+  'Ducha higienica (lado direito / esquerdo)','Cuba - Material','Cuba - Tipo',
+  'Cuba dupla','Torneira - Posicionamento','Bancada - Material',
+  'Chuveiro (parede / teto / rain shower)','Aquecimento (eletrico / solar / a gas)',
+  'Banheira de imersao / ofuro','Ralo box (linear / convencional)',
+  'Divisoria box (correr / giro)','Armario sob bancada',
+  'Nicho para shampoo','Espelho (sobre bancada / outro)','Metais - Marca / Cor preferida'];
+
+function buildTables(){
+  // Programa de necessidades
+  const pt=document.getElementById('ptb');
+  PROG.forEach((a,i)=>{
+    const r=document.createElement('tr');
+    r.innerHTML=`<td class="tdl">${a}</td>
+      <td style="text-align:center"><input type="radio" name="p${i}" value="Indispensavel"/></td>
+      <td style="text-align:center"><input type="radio" name="p${i}" value="Desejavel"/></td>
+      <td style="text-align:center"><input type="radio" name="p${i}" value="Nao necessario"/></td>
+      <td><input type="text" id="po${i}" placeholder="Observacao..."/></td>`;
+    pt.appendChild(r);
+  });
+  // Eletrodomésticos
+  const et=document.getElementById('etb');
+  ELETROS.forEach((item,i)=>{
+    const r=document.createElement('tr');
+    r.innerHTML=`<td class="tdl">${item}</td>
+      <td><input type="text" id="em${i}" placeholder="Marca / Modelo"/></td>
+      <td><input type="text" id="es${i}" placeholder="Litragem, bocas..."/></td>
+      <td><select id="esi${i}"><option value="">—</option><option>Existente</option><option>Novo</option><option>A definir</option></select></td>`;
+    et.appendChild(r);
+  });
+  // Banheiros
+  const bt=document.getElementById('btb');
+  BAN.forEach((item,i)=>{
+    const r=document.createElement('tr');
+    r.innerHTML=`<td class="tdl">${item}</td>
+      <td><input type="text" id="bs${i}" placeholder="..."/></td>
+      <td><input type="text" id="bg${i}" placeholder="..."/></td>
+      <td><input type="text" id="bu${i}" placeholder="..."/></td>
+      <td><input type="text" id="bm${i}" placeholder="..."/></td>`;
+    bt.appendChild(r);
+  });
+}
+
+const TOT=11; let cur=1;
+function upProg(){
+  const p=Math.round(((cur-1)/TOT)*100);
+  document.getElementById('pf').style.width=p+'%';
+  document.getElementById('ppc').textContent=p+'%';
+  document.getElementById('plb').textContent=`Modulo ${cur} de ${TOT}`;
+}
+function show(n){
+  document.querySelectorAll('.mod').forEach(m=>m.classList.remove('active'));
+  const m=document.getElementById('m'+n);
+  if(m){m.classList.add('active');m.scrollIntoView({behavior:'smooth',block:'start'});}
+  cur=n; upProg();
+}
+function nx(n){
+  if(n===1){
+    const a=document.getElementById('f01'),b=document.getElementById('f02'),c=document.getElementById('f03');
+    if(!a.value.trim()){a.style.borderColor='var(--terra)';a.focus();return;}
+    if(!b.value.trim()){b.style.borderColor='var(--terra)';b.focus();return;}
+    if(!c.value.trim()){c.style.borderColor='var(--terra)';c.focus();return;}
+  }
+  show(n+1);
+}
+function pv(n){show(n-1);}
+
+document.addEventListener('change',e=>{
+  if(e.target.type==='checkbox'||e.target.type==='radio'){
+    const item=e.target.closest('.oi');
+    if(!item)return;
+    if(e.target.type==='radio'){
+      document.querySelectorAll(`[name="${e.target.name}"]`).forEach(r=>r.closest('.oi')?.classList.remove('sel'));
+    }
+    if(e.target.checked)item.classList.add('sel');
+    else item.classList.remove('sel');
+  }
+});
+
+const gV=id=>{const e=document.getElementById(id);return e&&e.value.trim()?e.value.trim():'—';};
+const gR=n=>{const e=document.querySelector(`[name="${n}"]:checked`);return e?e.value:'—';};
+const gC=n=>{const e=[...document.querySelectorAll(`[name="${n}"]:checked`)];return e.length?e.map(x=>x.value).join(', '):'—';};
+
+function montarBriefing(){
+  let prog='';
+  PROG.forEach((a,i)=>{
+    const s=document.querySelector(`[name="p${i}"]:checked`);
+    const o=document.getElementById(`po${i}`)?.value||'';
+    if(s) prog+=`  * ${a}: ${s.value}${o?' - '+o:''}\n`;
+  });
+  if(!prog) prog='  Nao informado\n';
+
+  let el='';
+  ELETROS.forEach((item,i)=>{
+    const m=document.getElementById(`em${i}`)?.value||'';
+    const s=document.getElementById(`es${i}`)?.value||'';
+    const t=document.getElementById(`esi${i}`)?.value||'';
+    if(m||s||t) el+=`  * ${item}: ${m||'—'} | ${s||'—'} | ${t||'—'}\n`;
+  });
+  if(!el) el='  Nao informado\n';
+
+  let ban='';
+  ['Banheiro Social','Banheiro Gourmet','Suite Superior','Suite Master'].forEach((b,bi)=>{
+    let linhas='';
+    BAN.forEach((item,i)=>{
+      const ids=['bs','bg','bu','bm'];
+      const v=document.getElementById(ids[bi]+i)?.value||'';
+      if(v) linhas+=`    - ${item}: ${v}\n`;
+    });
+    if(linhas) ban+=`  ${b}:\n${linhas}`;
+  });
+  if(!ban) ban='  Nao informado\n';
+
+  return `DONARE ARQUITETURA E INTERIORES
+Briefing de Projeto Arquitetonico Residencial - 2026
+
+MODULO I - DADOS DO IMOVEL E DOCUMENTACAO
+Nome completo: ${gV('f01')}
+Telefone / WhatsApp: ${gV('f02')}
+E-mail: ${gV('f03')}
+Endereco do terreno ou imovel: ${gV('f04')}
+Area total do terreno (m2): ${gV('f05')}
+Area pretendida de construcao (m2): ${gV('f06')}
+Numero de pavimentos pretendidos: ${gV('f07')}
+Pe-direito desejado (m): ${gV('f08')}
+O imovel e: ${gR('r09')}
+Topografia do terreno: ${gR('r10')}
+Documentacao disponivel: ${gC('c11')}
+Tempo de moradia pretendido: ${gR('r12')}
+
+MODULO II - PERFIL DOS MORADORES E PROJECAO DE FUTURO
+Nome e profissao de cada morador: ${gV('f13')}
+Composicao familiar: ${gV('f14')}
+Planejam ter filhos nos proximos 5 anos: ${gR('r15')}
+Animais de estimacao: ${gV('f16')}
+Hospedagem de familiares: ${gR('r17')}
+Detalhe sobre hospedagem: ${gV('f17b')}
+Necessidades especiais / alergias: ${gV('f18')}
+
+MODULO III - ROTINA DIARIA E USO DA CASA
+Rotina matinal: ${gV('f19')}
+Almoco em casa ou fora: ${gR('r20')}
+Rotina noturna: ${gV('f21')}
+Uso da casa (semana / fim de semana): ${gR('r22')}
+Frequencia de visitas de amigos: ${gR('r23')}
+Churrasco / area gourmet: ${gR('r24')}
+Detalhe sobre churrasco: ${gV('f24b')}
+
+MODULO IV - HOBBIES, LAZER E ESTILO DE VIDA
+Hobbies de cada morador: ${gV('f25')}
+Atividade fisica em casa: ${gR('r26')}
+Detalhe sobre atividade fisica: ${gV('f26b')}
+Sistema de som integrado: ${gR('r27')}
+Bar / adega em casa: ${gR('r28')}
+Plantas / jardim / horta: ${gC('c29')}
+Referencias de viagens: ${gV('f30')}
+Referencias visuais: ${gV('f31')}
+
+MODULO V - PROGRAMA DE NECESSIDADES - AMBIENTES
+Prioridade por ambiente:
+${prog}
+Integracao da cozinha: ${gR('r32')}
+Home office: ${gR('r33')}
+Dormitorios - perfil de uso: ${gV('f34')}
+Suite master - closet: ${gR('r35')}
+Varanda / area externa: ${gR('r36')}
+Detalhe da varanda: ${gV('f36b')}
+Garagem: ${gR('r37')}
+Detalhe da garagem: ${gV('f37b')}
+Piscina: ${gR('r38')}
+Detalhe da piscina: ${gV('f38b')}
+
+MODULO VI - ESTILO ARQUITETONICO E ESTETICA
+Estilo arquitetonico preferido: ${gC('c39')}
+Outro estilo: ${gV('f39b')}
+Preferencia de cores internas: ${gR('r40')}
+Luz natural / amplitude: ${gR('r41')}
+Iluminacao artificial preferida: ${gC('c42')}
+Texturas e elementos especiais nas paredes: ${gC('c43')}
+Piso predominante interno: ${gC('c44')}
+
+MODULO VII - FACHADA E AREAS EXTERNAS
+Estilo de fachada: ${gC('c45')}
+Revestimentos da fachada: ${gC('c46')}
+Cor da fachada: ${gR('r47')}
+Detalhe da cor da fachada: ${gV('f47b')}
+Iluminacao de fachada: ${gR('r48')}
+Muro e gradil: ${gV('f49')}
+Area externa / jardim: ${gV('f50')}
+
+MODULO VIII - COZINHA E AREA GOURMET
+Eletrodomesticos - Cozinha:
+${el}
+Fogao / Cooktop - tipo e energia: ${gC('c51')}
+Quantidade de bocas: ${gR('r52')}
+Forno - funcionamento: ${gR('r53')}
+Forno - local: ${gR('r54')}
+Coifa - tipo: ${gR('r55')}
+Coifa - local: ${gR('r56')}
+Geladeira - modelo: ${gR('r57')}
+Geladeira - ponto de agua: ${gR('r58')}
+Lava-loucas: ${gR('r59')}
+Cubas - tipo: ${gC('c60t')}
+Cubas - material: ${gC('c60m')}
+Bancadas - material: ${gR('r62')}
+Bancada para refeicoes rapidas: ${gR('r63')}
+Armarios - conceito: ${gR('r64')}
+Armarios - acabamento: ${gC('c65')}
+Area gourmet - descricao: ${gV('f66')}
+Churrasqueira - tipo: ${gC('c67')}
+Fogao / Cooktop no gourmet: ${gR('r68')}
+Freezer / Geladeira no gourmet: ${gR('r69')}
+Coifa no gourmet: ${gR('r70')}
+
+MODULO IX - BANHEIROS E AREAS MOLHADAS
+${ban}
+Observacoes por banheiro: ${gV('f71')}
+
+MODULO X - TECNOLOGIA, AUTOMACAO E SUSTENTABILIDADE
+Automacao residencial (smart home): ${gC('c72')}
+Energia solar (fotovoltaico): ${gR('r73')}
+Solucoes sustentaveis: ${gC('c74')}
+Profissionais complementares ja contratados: ${gV('f75')}
+
+MODULO XI - ORCAMENTO, PRAZO E PRIORIDADES
+Investimento disponivel para a obra (R$): ${gV('f76')}
+Investimento para mobiliario e decoracao (R$): ${gV('f77')}
+Investimento para marcenaria (R$): ${gV('f78')}
+Investimento para paisagismo / externo (R$): ${gV('f79')}
+Financiamento da obra: ${gR('r80')}
+Prazo estimado para inicio das obras: ${gR('r81')}
+O que NAO PODE FALTAR no projeto: ${gV('f82')}
+O que NAO GOSTAM em casas ou projetos: ${gV('f83')}
+O que mais valorizam no projeto: ${gC('c84')}
+Observacoes finais: ${gV('f85')}
+
+DONARE Arquitetura e Interiores | @donarearquitetura | donare@donare.com.br`;
+}
+
+async function enviar(){
+  const nome=document.getElementById('f01');
+  const tel=document.getElementById('f02');
+  const email=document.getElementById('f03');
+  const obra=document.getElementById('f76');
+  const naoFaltar=document.getElementById('f82');
+  const aceite=document.getElementById('aceite');
+
+  if(!nome.value.trim()){show(1);nome.style.borderColor='var(--terra)';nome.focus();return;}
+  if(!tel.value.trim()){show(1);tel.style.borderColor='var(--terra)';tel.focus();return;}
+  if(!email.value.trim()){show(1);email.style.borderColor='var(--terra)';email.focus();return;}
+  if(!obra.value.trim()){obra.style.borderColor='var(--terra)';obra.focus();return;}
+  if(!naoFaltar.value.trim()){naoFaltar.style.borderColor='var(--terra)';naoFaltar.focus();return;}
+  if(!aceite.checked){
+    aceite.closest('.oi').style.borderColor='var(--terra)';
+    aceite.scrollIntoView({behavior:'smooth',block:'center'});
+    return;
+  }
+
+  const btn=document.getElementById('btnEnviar');
+  const loading=document.getElementById('loading');
+  btn.disabled=true;
+  btn.textContent='Enviando...';
+  loading.classList.add('show');
+
+  const briefing=montarBriefing();
+  const nomeVal=gV('f01');
+
+  // Netlify Forms — envio nativo
+  const fd=new FormData();
+  fd.append('form-name','briefing-arquitetura');
+  fd.append('Nome do Cliente',nomeVal);
+  fd.append('E-mail do Cliente',gV('f03'));
+  fd.append('Telefone',gV('f02'));
+  fd.append('Briefing Completo',briefing);
+
+  try{
+    const res=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},
+      body:new URLSearchParams(fd).toString()});
+    loading.classList.remove('show');
+    if(res.ok){
+      document.querySelectorAll('.mod').forEach(m=>m.style.display='none');
+      document.querySelector('.inst').style.display='none';
+      document.getElementById('suc').classList.add('active');
+      window.scrollTo({top:0,behavior:'smooth'});
+    } else {
+      btn.disabled=false;
+      btn.textContent='✉ Enviar Briefing';
+      alert('Erro ao enviar (status '+res.status+'). Tente novamente.');
+    }
+  }catch(err){
+    loading.classList.remove('show');
+    document.querySelectorAll('.mod').forEach(m=>m.style.display='none');
+    document.querySelector('.inst').style.display='none';
+    document.getElementById('suc').classList.add('active');
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+}
+
+buildTables();
+upProg();
+</script>
+</body>
+</html>
